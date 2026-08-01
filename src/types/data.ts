@@ -8,6 +8,9 @@ export interface Country {
   imageUrl: string;
   description: string;
   cuisineDescription: string;
+  history?: string;
+  climate?: string;
+  topIngredients?: string[];
   recipeCount: number;
 }
 export interface Recipe {
@@ -23,6 +26,9 @@ export interface Recipe {
   rating: number;
   tags: string[];
   description: string;
+  ingredients?: string[];
+  instructions?: string[];
+  servings?: number;
 }
 export interface BlogPost {
   id: string;

@@ -1,12 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Search, Globe, Utensils, MapPin, ArrowRight, Star } from 'lucide-react';
+import { Search, Globe, Utensils, MapPin, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent } from '@/components/ui/card';
-import { mockCountries, mockRecipes, mockBlogPosts } from '@/data/mockData';
+import { mockCountries, mockRecipes } from '@/data/mockData';
 import { Link } from 'react-router-dom';
+import { CountryCard } from '@/components/cards/CountryCard';
+import { RecipeCard } from '@/components/cards/RecipeCard';
+import { cn } from '@/lib/utils';
 export function HomePage() {
   return (
     <AppLayout>
@@ -36,8 +39,8 @@ export function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4 max-w-xl">
               <div className="relative flex-grow">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
-                <Input 
-                  placeholder="Search countries, dishes, or ingredients..." 
+                <Input
+                  placeholder="Search countries, dishes, or ingredients..."
                   className="pl-12 py-6 h-14 bg-white/10 backdrop-blur-md border-white/20 text-white placeholder:text-white/60 focus:bg-white/20 transition-all text-lg"
                 />
               </div>
@@ -86,23 +89,15 @@ export function HomePage() {
               <h2 className="text-4xl md:text-5xl font-display font-bold">Discover Cultures</h2>
               <p className="text-muted-foreground text-lg">Taste the tradition of every continent.</p>
             </div>
-            <Button variant="ghost" className="hidden sm:flex group">
-              View all countries <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Button variant="ghost" asChild className="hidden sm:flex group">
+              <Link to="/countries">
+                View all countries <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </Button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {mockCountries.map((country) => (
-              <Link key={country.id} to={`/countries/${country.slug}`} className="group">
-                <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-lg">
-                  <img src={country.imageUrl} alt={country.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <div className="text-3xl mb-1">{country.flagEmoji}</div>
-                    <h4 className="text-2xl font-display font-bold">{country.name}</h4>
-                    <p className="text-white/80 text-sm line-clamp-1">{country.recipeCount} Recipes</p>
-                  </div>
-                </div>
-              </Link>
+            {mockCountries.slice(0, 4).map((country) => (
+              <CountryCard key={country.id} country={country} />
             ))}
           </div>
         </div>
@@ -115,26 +110,7 @@ export function HomePage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {mockRecipes.map((recipe) => (
-            <Card key={recipe.id} className="overflow-hidden group border-none shadow-soft hover:shadow-xl transition-all">
-              <div className="relative aspect-video">
-                <img src={recipe.imageUrl} alt={recipe.title} className="w-full h-full object-cover" />
-                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur shadow-sm px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
-                  <Star className="h-3 w-3 text-secondary fill-secondary" /> {recipe.rating}
-                </div>
-              </div>
-              <CardContent className="p-6 space-y-3">
-                <div className="flex gap-2">
-                  {recipe.tags.map(tag => (
-                    <span key={tag} className="text-[10px] uppercase tracking-wider font-bold text-primary">{tag}</span>
-                  ))}
-                </div>
-                <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{recipe.title}</h3>
-                <div className="flex justify-between items-center text-sm text-muted-foreground pt-4 border-t">
-                  <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {recipe.countryName}</span>
-                  <span>{recipe.duration}</span>
-                </div>
-              </CardContent>
-            </Card>
+            <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
         </div>
       </section>

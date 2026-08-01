@@ -12,17 +12,12 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
+import { CountriesPage } from '@/pages/CountriesPage'
+import { CountryDetailsPage } from '@/pages/CountryDetailsPage'
+import { RecipesPage } from '@/pages/RecipesPage'
+import { RecipeDetailsPage } from '@/pages/RecipeDetailsPage'
+import { ComingSoon } from '@/components/shared/ComingSoon'
 const queryClient = new QueryClient();
-// Placeholder for future pages
-const ComingSoon = ({ title }: { title: string }) => (
-  <div className="min-h-screen flex items-center justify-center p-8 text-center bg-background">
-    <div className="space-y-6">
-      <h1 className="text-6xl font-display font-bold text-gradient">{title}</h1>
-      <p className="text-xl text-muted-foreground">Our culinary explorers are currently mapping this section. Check back soon!</p>
-      <a href="/" className="inline-block px-8 py-3 bg-primary text-white rounded-xl font-bold hover:scale-105 transition-all">Return Home</a>
-    </div>
-  </div>
-);
 const router = createBrowserRouter([
   {
     path: "/",
@@ -31,12 +26,22 @@ const router = createBrowserRouter([
   },
   {
     path: "/countries",
-    element: <ComingSoon title="Countries" />,
+    element: <CountriesPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/countries/:slug",
+    element: <CountryDetailsPage />,
     errorElement: <RouteErrorBoundary />,
   },
   {
     path: "/recipes",
-    element: <ComingSoon title="Recipes" />,
+    element: <RecipesPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/recipes/:slug",
+    element: <RecipeDetailsPage />,
     errorElement: <RouteErrorBoundary />,
   },
   {
