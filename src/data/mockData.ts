@@ -1,4 +1,4 @@
-import { Country, Recipe, BlogPost, Testimonial, Continent, Ingredient, TravelGuide } from '@/types/data';
+import { Country, Recipe, BlogPost, Testimonial, Continent } from '@/types/data';
 export const mockCountries: Country[] = [
   {
     id: 'it',
@@ -9,9 +9,6 @@ export const mockCountries: Country[] = [
     imageUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=80&w=800',
     description: 'A Mediterranean gem known for its art, history, and unparalleled culinary heritage.',
     cuisineDescription: 'Characterized by its simplicity, fresh ingredients, and regional diversity.',
-    history: 'From the Roman Empire to the Renaissance, Italy has shaped Western civilization.',
-    climate: 'Mediterranean',
-    topIngredients: ['Olive Oil', 'Tomatoes', 'Parmesan', 'Basil'],
     recipeCount: 45
   },
   {
@@ -33,8 +30,19 @@ export const mockCountries: Country[] = [
     flagEmoji: '🇲🇽',
     imageUrl: 'https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&q=80&w=800',
     description: 'A vibrant land of ancient civilizations and colorful traditions.',
-    cuisineDescription: 'A bold blend of indigenous and European influences.',
+    cuisineDescription: 'A bold blend of indigenous and European influences, rich in spice and depth.',
     recipeCount: 52
+  },
+  {
+    id: 'th',
+    name: 'Thailand',
+    slug: 'thailand',
+    continent: 'Asia',
+    flagEmoji: '🇹🇭',
+    imageUrl: 'https://images.unsplash.com/photo-1528181304800-2f140819ad1c?auto=format&fit=crop&q=80&w=800',
+    description: 'The Land of Smiles, home to tropical beaches and ornate temples.',
+    cuisineDescription: 'Masterful balance of sweet, sour, salty, and spicy flavors.',
+    recipeCount: 29
   }
 ];
 export const mockRecipes: Recipe[] = [
@@ -49,99 +57,58 @@ export const mockRecipes: Recipe[] = [
     difficulty: 'Easy',
     calories: 650,
     rating: 4.9,
-    tags: ['Pasta', 'Classic'],
-    description: 'The real Roman deal using guanciale and pecorino.',
-    ingredients: ['Spaghetti', 'Guanciale', 'Eggs', 'Pecorino'],
-    instructions: ['Boil pasta', 'Fry guanciale', 'Mix eggs', 'Toss together'],
-    servings: 2
+    tags: ['Pasta', 'Classic', 'Lunch'],
+    description: 'The real Roman deal using guanciale, pecorino romano, and fresh eggs.'
   },
   {
-    id: 'sf1',
-    title: 'Banh Mi Thit',
-    slug: 'banh-mi-thit',
-    countryId: 'vn',
-    countryName: 'Vietnam',
-    imageUrl: 'https://images.unsplash.com/photo-1600454021970-351eff4a6554?auto=format&fit=crop&q=80&w=800',
-    duration: '15 mins',
-    difficulty: 'Easy',
-    calories: 450,
-    rating: 4.8,
-    tags: ['Street Food', 'Sandwich'],
-    description: 'The ultimate Vietnamese street sandwich.',
-    isStreetFood: true,
-    ingredients: ['Baguette', 'Pork belly', 'Paté', 'Pickled carrots', 'Cilantro']
-  },
-  {
-    id: 'd1',
-    title: 'Matcha Tiramisu',
-    slug: 'matcha-tiramisu',
+    id: 'r2',
+    title: 'Salmon Nigiri',
+    slug: 'salmon-nigiri',
     countryId: 'jp',
     countryName: 'Japan',
-    imageUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=800',
-    duration: '40 mins',
-    difficulty: 'Medium',
-    calories: 520,
-    rating: 4.7,
-    tags: ['Dessert', 'Fusion'],
-    description: 'A Japanese twist on the classic Italian dessert.',
-    isDessert: true
+    imageUrl: 'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&q=80&w=800',
+    duration: '45 mins',
+    difficulty: 'Hard',
+    calories: 320,
+    rating: 4.8,
+    tags: ['Seafood', 'Sushi', 'Elegant'],
+    description: 'Delicate slices of fresh salmon over perfectly seasoned vinegared rice.'
   },
   {
-    id: 'dr1',
-    title: 'Classic Margarita',
-    slug: 'classic-margarita',
+    id: 'r3',
+    title: 'Street Style Tacos',
+    slug: 'street-style-tacos',
     countryId: 'mx',
     countryName: 'Mexico',
-    imageUrl: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=800',
-    duration: '10 mins',
-    difficulty: 'Easy',
-    calories: 180,
-    rating: 4.9,
-    tags: ['Drink', 'Cocktail'],
-    description: 'Refreshing lime and tequila perfection.',
-    isDrink: true
-  }
-];
-export const mockIngredients: Ingredient[] = [
-  {
-    id: 'i1',
-    name: 'Gochugaru',
-    imageUrl: 'https://images.unsplash.com/photo-1599310860529-6793d5c9576c?auto=format&fit=crop&q=80&w=400',
-    description: 'Coarsely ground Korean chili powder with a smoky, sweet-heat profile.',
-    commonIn: ['South Korea'],
-    nutritionalInfo: { calories: '30 kcal', protein: '1g', carbs: '6g', fat: '0.5g' }
-  },
-  {
-    id: 'i2',
-    name: 'Saffron',
-    imageUrl: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&q=80&w=400',
-    description: 'The world\'s most expensive spice, harvested from the Crocus sativus flower.',
-    commonIn: ['Iran', 'Spain', 'India']
+    imageUrl: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800',
+    duration: '30 mins',
+    difficulty: 'Medium',
+    calories: 450,
+    rating: 4.7,
+    tags: ['Street Food', 'Beef', 'Quick'],
+    description: 'Succulent carne asada topped with onion, cilantro, and fresh lime.'
   }
 ];
 export const mockBlogPosts: BlogPost[] = [
   {
     id: 'b1',
-    title: 'The Art of Sourdough',
-    slug: 'art-of-sourdough',
-    excerpt: 'Mastering the ancient craft of wild yeast fermentation.',
-    content: 'Sourdough baking is a journey into the heart of fermentation...',
-    imageUrl: 'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&q=80&w=800',
-    author: 'Chef Julien',
-    date: 'Dec 15, 2023',
-    category: 'Technique',
-    readTime: '8 min read'
-  }
-];
-export const mockTravelGuides: TravelGuide[] = [
+    title: 'The Secret to Perfect Pasta',
+    slug: 'secret-perfect-pasta',
+    excerpt: 'Discover why the water you boil your pasta in matters more than you think.',
+    imageUrl: 'https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&q=80&w=800',
+    author: 'Chef Marco',
+    date: 'Oct 12, 2023',
+    category: 'Technique'
+  },
   {
-    id: 'tg1',
-    title: 'Tsukiji Outer Market Guide',
-    slug: 'tsukiji-market-guide',
-    country: 'Japan',
-    category: 'Market',
+    id: 'b2',
+    title: 'Exploring Tokyo Fish Markets',
+    slug: 'tokyo-fish-markets',
+    excerpt: 'A 4 AM journey through the world\'s most famous seafood destination.',
     imageUrl: 'https://images.unsplash.com/photo-1534422298391-e4f8c170db76?auto=format&fit=crop&q=80&w=800',
-    excerpt: 'Where to find the freshest sushi and rarest kitchen tools in Tokyo.'
+    author: 'Elena Rossi',
+    date: 'Nov 05, 2023',
+    category: 'Travel'
   }
 ];
 export const mockTestimonials: Testimonial[] = [
@@ -149,7 +116,7 @@ export const mockTestimonials: Testimonial[] = [
     id: 't1',
     name: 'Sarah Johnson',
     role: 'Home Cook',
-    content: 'World Food Explorer changed the way I cook for my family.',
+    content: 'World Food Explorer changed the way I cook for my family. We "travel" every Friday night!',
     avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150'
   }
 ];

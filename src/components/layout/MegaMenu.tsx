@@ -30,11 +30,7 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                   <ul className="space-y-2">
                     {['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'].map((c) => (
                       <li key={c}>
-                        <Link 
-                          onClick={onClose}
-                          to={`/continents/${c.toLowerCase().replace(' ', '-')}`} 
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
+                        <Link to={`/continents/${c.toLowerCase().replace(' ', '-')}`} className="text-muted-foreground hover:text-primary transition-colors">
                           {c}
                         </Link>
                       </li>
@@ -44,39 +40,20 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 <div>
                   <h3 className="text-lg font-display font-bold mb-4">Specialties</h3>
                   <ul className="space-y-2">
-                    {[
-                      { l: 'Street Food', h: '/street-food' },
-                      { l: 'Desserts', h: '/desserts' },
-                      { l: 'Drinks', h: '/drinks' },
-                      { l: 'Ingredients', h: '/ingredients' },
-                      { l: 'Travel Guides', h: '/travel' }
-                    ].map((s) => (
-                      <li key={s.l}>
-                        <Link 
-                          onClick={onClose}
-                          to={s.h} 
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          {s.l}
+                    {['Street Food', 'Desserts', 'Drinks', 'Vegan', 'Seafood'].map((s) => (
+                      <li key={s}>
+                        <Link to={`/${s.toLowerCase().replace(' ', '-')}`} className="text-muted-foreground hover:text-primary transition-colors">
+                          {s}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="md:col-span-2">
-                  <div className="bg-primary/5 rounded-[2rem] p-8 border border-primary/10">
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="text-3xl">🇯🇵</span>
-                      <h3 className="text-xl font-display font-bold">Featured Hub</h3>
-                    </div>
-                    <p className="text-muted-foreground text-base mb-6 leading-relaxed">
-                      Discover the meticulous art of Japanese cuisine, from high-end Kaiseki to the heartiest street-side Ramen.
-                    </p>
-                    <Link 
-                      onClick={onClose}
-                      to="/countries/japan" 
-                      className="inline-flex items-center bg-primary text-white px-6 py-3 rounded-full font-bold hover:scale-105 transition-transform"
-                    >
+                  <div className="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+                    <h3 className="text-lg font-display font-bold mb-2">Featured Country</h3>
+                    <p className="text-muted-foreground text-sm mb-4">Discover the rich culinary history of Japan this month.</p>
+                    <Link to="/countries/japan" className="inline-flex items-center text-primary font-medium hover:underline">
                       Explore Japan →
                     </Link>
                   </div>
