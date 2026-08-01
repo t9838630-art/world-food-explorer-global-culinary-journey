@@ -1,6 +1,6 @@
 # World Food Explorer
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/t9838630-art/world-food-explorer-global-culinary-journey)
 
 A modern, production-ready web application template built with React, Vite, Tailwind CSS, and Cloudflare Workers. This starter provides a robust foundation for building scalable full-stack applications on the Cloudflare platform.
 
@@ -74,7 +74,7 @@ Deploy to Cloudflare Workers with a single command:
 bun run deploy
 ```
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/t9838630-art/world-food-explorer-global-culinary-journey)
 
 Before deploying, ensure your `wrangler.jsonc` is configured with your project name and desired settings. The first deployment will prompt you to log in to your Cloudflare account.
 
