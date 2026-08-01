@@ -85,7 +85,28 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commandArgvs = [];
+    const commandArgvs = [
+    [
+        "bun",
+        "add",
+        "react-intersection-observer@^9.13.0"
+    ],
+    [
+        "bun",
+        "add",
+        "react-countup@^6.5.0"
+    ],
+    [
+        "bun",
+        "add",
+        "js-search@^2.0.0"
+    ],
+    [
+        "bun",
+        "add",
+        "react-parallax@^3.5.1"
+    ]
+];
     const ALLOWED = new Set(['npm', 'yarn', 'pnpm', 'bun']);
     
     if (commandArgvs.length === 0) {
